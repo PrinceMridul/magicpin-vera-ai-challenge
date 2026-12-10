@@ -1,0 +1,8 @@
+fastapi>=0.110
+uvicorn>=0.29
+pydantic>=2
+# Optional: Claude polish layer (only used when VERA_USE_LLM=1 or ANTHROPIC_API_KEY is set)
+anthropic>=1.0
+# tests
+pytest>=8
+httpx>=0.27

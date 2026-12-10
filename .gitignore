@@ -1,0 +1,35 @@
+# --- Challenge materials provided by the organiser (no redistribution licence) ---
+# Place the official challenge pack in the repo root to reproduce; see README.
+magicpin-ai-challenge.zip
+challenge-brief.md
+challenge-testing-brief.md
+engagement-design.md
+engagement-research.md
+examples/
+dataset/
+judge_simulator.py
+
+# Generated dataset (reproducible with dataset/generate_dataset.py)
+expanded/
+
+# Secrets / local config
+.env
+.env.*
+*.pem
+*.key
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+env/
+*.egg-info/
+
+# Logs / temp
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
