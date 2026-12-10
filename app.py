@@ -29,6 +29,13 @@ async def _json(request: Request) -> Any:
         return None
 
 
+@app.get("/")
+async def root():
+    return {"service": "Vera — magicpin AI Challenge bot (unofficial submission)",
+            "endpoints": ["POST /v1/context", "POST /v1/tick", "POST /v1/reply", "GET /v1/healthz",
+                          "GET /v1/metadata", "POST /v1/teardown"]}
+
+
 @app.get("/v1/healthz")
 async def healthz():
     return {"status": "ok", "uptime_seconds": int(time.time() - START), "contexts_loaded": STORE.counts()}

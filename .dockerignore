@@ -1,0 +1,14 @@
+judge_simulator.py
+dataset/
+expanded/
+examples/
+*.md
+*.zip
+reports/
+tests/
+scripts/
+.git/
+.claude/
+__pycache__/
+.env
+.env.*

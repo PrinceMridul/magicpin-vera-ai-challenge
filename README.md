@@ -124,6 +124,15 @@ uvicorn bot:app --host 0.0.0.0 --port 8080
 
 Claude credentials are read by the Anthropic SDK from the environment (`ANTHROPIC_API_KEY`, or `ant auth login`). Never commit them.
 
+## Deployment
+
+The service keeps all state in memory, so run **one** worker and don't restart it during a test window.
+
+- **Docker (any host — Render, Railway, Fly, a VM):** `docker build -t vera . && docker run -p 7860:7860 vera` (listens on port 7860).
+- **Quick public URL from a local machine:** run the server, then `cloudflared tunnel --url http://127.0.0.1:8080`. This prints an `https://<random>.trycloudflare.com` base URL. It is live only while both processes and the machine are running, and the URL changes on every restart.
+
+After a smoke test, call `POST /v1/teardown` so the judge's version-1 context pushes aren't rejected as stale.
+
 ## Reproducing the dataset, submission and evaluation
 
 The challenge materials (briefs, dataset, `judge_simulator.py`) are **not** redistributed here. Unzip the official challenge pack into the repo root so that `dataset/` and `judge_simulator.py` sit next to `bot.py`. Then:
